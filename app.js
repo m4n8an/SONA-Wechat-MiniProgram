@@ -1,5 +1,5 @@
 App({
   onLaunch() {
-    // SONA™ 小程序入口
+    // 空唯KOVIO 小程序入口
   }
 })

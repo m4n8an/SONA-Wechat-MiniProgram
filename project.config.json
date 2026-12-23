@@ -2,8 +2,8 @@
   "appid": "wx58ccd40692e61747",
   "compileType": "miniprogram",
   "libVersion": "3.0.0",
-  "projectname": "SONA",
-  "description": "SONA™ - 律动音乐播放器（微信小程序版）",
+  "projectname": "空唯KOVIO",
+  "description": "空唯KOVIO - 律动音乐播放器（微信小程序版）",
   "setting": {
     "es6": true,
     "postcss": true,

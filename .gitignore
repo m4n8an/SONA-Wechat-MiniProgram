@@ -2,3 +2,5 @@
 project.private.config.json
 miniapp/
 *.local
+.DS_Store
+Thumbs.db

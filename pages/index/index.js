@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════
-//  SONA™ – 微信小程序版
-//  移植自 web_app/index.html（canvas 2D + WebAudioContext）
+//  空唯KOVIO – 微信小程序版
+//  原生微信小程序（canvas 2D + WebAudioContext）
 //  · 3 首旋律（WebAudioContext oscillator，实验性 API）
 //  · 点阵波形 + 粒子动画
 //  · 倾斜 → BPM（wx.onDeviceMotionChange）
@@ -452,7 +452,7 @@ function roundRectPath(x, y, w, h, r) {
 }
 function drawIdle() {
   ctx.fillStyle = gTheme.bg; ctx.fillRect(0, 0, LW, LH)
-  // center: SONA logo as the visual anchor — buttery breathing on the SAME clock as the rAF loop
+  // center: KOVIO logo as the visual anchor — buttery breathing on the SAME clock as the rAF loop
   const now = Date.now()
   const br = 1 + 0.010 * Math.sin(now * 0.0021)          // ~3s cycle, ±1%, continuous & smooth
   const ar = (gLogoOk && gLogo) ? (gLogo.width / Math.max(1, gLogo.height)) : 1
@@ -467,7 +467,7 @@ function drawIdle() {
     ctx.globalAlpha = 1
     ctx.drawImage(gLogo, lx, ly, lw, lh)
   } else {
-    drawPixelText('SONA', LW / 2, ry(118), { size: 'XL', align: 'center', baseline: 'middle', color: gTheme.text })
+    drawPixelText('KOVIO', LW / 2, ry(118), { size: 'XL', align: 'center', baseline: 'middle', color: gTheme.text })
   }
   // bottom: tap to start (soft breathing + press feedback, above Home Indicator)
   const a = 0.5 + 0.5 * Math.sin(now * 0.003)
@@ -670,7 +670,7 @@ function drawResult(t) {
   const s = currentSession
   const topY = safeTopY()      // below status bar / Dynamic Island
   const botY = contentBottom() // above Home Indicator
-  drawPixelText('SONA', LW / 2, topY + ry(30), { size: 'XL', align: 'center', color: gTheme.text })
+  drawPixelText('KOVIO', LW / 2, topY + ry(30), { size: 'XL', align: 'center', color: gTheme.text })
   drawPixelText('YOUR SESSION', LW / 2, topY + ry(60), { size: 'S', align: 'center', color: gTheme.textSecondary })
   const name = s ? s.songName : '-'
   drawPixelText(name, LW / 2, topY + ry(78), { size: 'S', align: 'center', color: gTheme.accent })

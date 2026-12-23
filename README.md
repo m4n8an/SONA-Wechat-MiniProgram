@@ -1,26 +1,32 @@
-# SONA™ 微信小程序版
+# 空唯KOVIO 微信小程序版
 
-将网页版（`web_app/`）移植为**微信小程序**（原生小程序，无需 npm 构建）。
+空唯KOVIO 微信小程序原生版本（无需 npm 构建）。
 
 ## 目录结构
 
 ```
-miniprogram/
-├── project.config.json      # 小程序项目配置（AppID 需替换）
+KOVIO-MiniProgram/miniprogram/
+├── project.config.json      # 微信小程序公共项目配置
+├── project.private.config.json # 本地开发配置（已被 Git 忽略）
 ├── app.json                 # 全局配置（自定义导航、单页面）
-├── app.js / app.wxss
+├── app.js / app.wxss        # 小程序入口与全局样式
 ├── sitemap.json
-├── images/logo.png          # 首页 logo（从 web_app/logo.png 复制）
-└── pages/index/
-    ├── index.js             # 主逻辑：canvas 绘制 / 音频 / 触屏 / 震动 / 倾斜
-    ├── index.wxml           # 页面结构（canvas + 提示 + toast）
-    └── index.wxss
+├── theme.json
+├── images/logo.png          # 首页 Logo
+├── assets/share-cover.png   # 分享封面
+├── i18n/base.json           # 多平台小程序基础翻译资源
+├── pages/index/
+│   ├── index.js             # 主逻辑：canvas 绘制 / 音频 / 触屏 / 震动 / 倾斜
+│   ├── index.wxml           # 页面结构（canvas + 提示 + toast）
+│   └── index.wxss
+├── project.miniapp.json     # 多平台小程序配置
+└── app.miniapp.json         # 多平台适配配置
 ```
 
 ## 导入微信开发者工具
 
 1. 打开 **微信开发者工具**（[下载](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)）
-2. 点 **导入项目** → 选择本目录 `miniprogram/`
+2. 点 **导入项目** → 选择本项目根目录
 3. **AppID**：填入你在微信公众平台注册的小程序 AppID（`project.config.json` 中已用游客占位）
    - 没有正式 AppID 也可先用「测试号」体验
 4. 编译预览
@@ -30,8 +36,8 @@ miniprogram/
 | 功能 | 实现 | 说明 |
 |------|------|------|
 | 🎵 音乐播放 | WebAudioContext oscillator | 实验性 API，基础库 2.19.0+；**真机测试** |
-| � **创作工具（音序器）** | 8 步 × 8 音阶格子点选 | 自己编旋律，播放带律动+震动 |
-| �🌊 波形+粒子动画 | canvas 2D 点阵 | 与网页版一致 |
+| 🎛️ 创作工具（音序器） | 8 步 × 8 音阶格子点选 | 自己编旋律，播放带律动 + 震动 |
+| 🌊 波形 + 粒子动画 | canvas 2D 点阵 | 节奏可视化效果 |
 | 📱 倾斜控制 BPM | `wx.onDeviceMotionChange` | 真机生效（开发者工具可模拟） |
 | 📳 震动跟随律动 | `wx.vibrateShort`（Light/Medium/Heavy） | 真机生效 |
 | 🖱 触屏交互 | touchstart/touchend | 单击进入/播放、长按返回、双击震动开关、滑动切歌 |
@@ -74,6 +80,6 @@ miniprogram/
 ```
 小程序 = 创作/体验入口  →  用户一键分享到微信群/朋友圈  →  微信群 = 讨论社区
 ```
-- 建"SONA 玩家群"，群内晒作品/讨论玩法
+- 建"KOVIO 玩家群"，群内晒作品/讨论玩法
 - 用短视频（抖音/小红书/B站 拍"手机跟随旋律震动"）引流
 - 公众号菜单挂小程序 + 文章内嵌卡片联动
